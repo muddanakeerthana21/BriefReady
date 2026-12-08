@@ -15,11 +15,20 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=[o.rstrip("/") for o in settings.cors_origin_list] or ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+async def root():
+    return {
+        "status": "ok",
+        "service": "briefready-ai-service",
+        "health": "/health",
+    }
 
 
 @app.get("/health")

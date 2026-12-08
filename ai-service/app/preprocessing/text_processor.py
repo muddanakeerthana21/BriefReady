@@ -45,25 +45,38 @@ def preprocess_text(text: str) -> Dict[str, Any]:
     cleaned = normalize_whitespace(text)
     sentences = split_sentences(text)
     nlp = get_nlp()
-    doc = nlp(cleaned)
 
     clauses: List[Dict[str, Any]] = []
-    for sent in sentences:
-        sent_doc = nlp(sent)
-        pos_tags = [(tok.text, tok.pos_) for tok in sent_doc]
-        clauses.append(
-            {
-                "sentence": sent,
-                "lower": sent.lower(),
-                "tokens": [tok.text for tok in sent_doc],
-                "lemmas": [tok.lemma_.lower() if tok.lemma_ else tok.text.lower() for tok in sent_doc],
-                "pos": pos_tags,
-            }
-        )
-
     noun_phrases: List[str] = []
-    if doc.has_annotation("DEP"):
-        noun_phrases = [chunk.text.strip() for chunk in doc.noun_chunks if len(chunk.text.strip()) > 2]
+
+    if nlp is not None:
+        doc = nlp(cleaned)
+        for sent in sentences:
+            sent_doc = nlp(sent)
+            pos_tags = [(tok.text, tok.pos_) for tok in sent_doc]
+            clauses.append(
+                {
+                    "sentence": sent,
+                    "lower": sent.lower(),
+                    "tokens": [tok.text for tok in sent_doc],
+                    "lemmas": [tok.lemma_.lower() if tok.lemma_ else tok.text.lower() for tok in sent_doc],
+                    "pos": pos_tags,
+                }
+            )
+        if doc.has_annotation("DEP"):
+            noun_phrases = [chunk.text.strip() for chunk in doc.noun_chunks if len(chunk.text.strip()) > 2]
+    else:
+        for sent in sentences:
+            tokens = re.findall(r"\w+|[^\w\s]", sent)
+            clauses.append(
+                {
+                    "sentence": sent,
+                    "lower": sent.lower(),
+                    "tokens": tokens,
+                    "lemmas": [t.lower() for t in tokens],
+                    "pos": [(t, "") for t in tokens],
+                }
+            )
 
     return {
         "cleaned": cleaned,
