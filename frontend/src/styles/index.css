@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080912;
+    color: #ffffff;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080912;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080912;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2544;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7652ef;
+}
+
+/* Royal ambient glass panel */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(17, 26, 53, 0.55) 0%, rgba(16, 17, 29, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(146, 117, 255, 0.16);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(146, 117, 255, 0.42);
+  box-shadow: 0 12px 36px -12px rgba(118, 82, 239, 0.35);
+}
+
+.text-royal-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #9275ff 48%, #20b9e8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* React Flow dark royal overrides */
+.react-flow__node {
+  font-family: 'Inter', sans-serif;
+}
+.react-flow__controls-button {
+  background-color: #10111d !important;
+  border-bottom: 1px solid rgba(146, 117, 255, 0.2) !important;
+  color: #a9adc3 !important;
+}
+.react-flow__controls-button:hover {
+  background-color: #111a35 !important;
+  color: #ffffff !important;
+}
+.react-flow__minimap {
+  background-color: #080912 !important;
+  border: 1px solid rgba(146, 117, 255, 0.2) !important;
+}

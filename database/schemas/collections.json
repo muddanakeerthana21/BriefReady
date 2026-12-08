@@ -1,0 +1,28 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "fields": ["_id", "name", "email", "passwordHash", "profile", "resetPasswordTokenHash", "resetPasswordExpiresAt", "createdAt", "updatedAt"]
+    },
+    {
+      "name": "projects",
+      "fields": ["_id", "userId", "title", "clientName", "originalRequest", "projectStatus", "latestAnalysisId", "projectBrief", "createdAt", "updatedAt"]
+    },
+    {
+      "name": "analyses",
+      "fields": ["_id", "projectId", "userId", "projectDomain", "summary", "confirmedRequirements", "unclearRequirements", "missingRequirements", "vagueTerms", "deliverables", "contradictions", "assumptions", "scopeAlerts", "dependencyGraph", "dominoChains", "smartQuestions", "completeness", "definitionOfDone", "completenessScore", "analysisSource", "llmFallbackReason", "createdAt", "updatedAt"]
+    },
+    {
+      "name": "requirements",
+      "fields": ["_id", "projectId", "analysisId", "userId", "externalId", "title", "description", "category", "status", "evidence", "confidence", "sourceType", "approved", "createdAt", "updatedAt"]
+    },
+    {
+      "name": "decisions",
+      "fields": ["_id", "projectId", "userId", "requirementId", "requirementTitle", "oldValue", "newValue", "previousStatus", "newStatus", "decisionStatus", "notes", "createdAt", "updatedAt"]
+    },
+    {
+      "name": "scenarios",
+      "fields": ["_id", "projectId", "userId", "analysisId", "scenarioName", "changedDecision", "affectedRequirements", "dependencyChanges", "additionalTasks", "testingImpact", "potentialImpacts", "scopeComparison", "basedOnRules", "createdAt", "updatedAt"]
+    }
+  ]
+}

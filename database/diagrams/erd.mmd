@@ -1,0 +1,7 @@
+erDiagram
+    USER ||--o{ PROJECT : owns
+    PROJECT ||--o{ ANALYSIS : has
+    ANALYSIS ||--o{ REQUIREMENT : extracts
+    PROJECT ||--o{ DECISION : tracks
+    PROJECT ||--o{ SCENARIO : simulates
+    ANALYSIS ||--o{ SCENARIO : informs
