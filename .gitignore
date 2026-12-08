@@ -11,6 +11,8 @@ __pycache__/
 # Environment variables
 .env
 **/.env
+.env*.local
+**/.env*.local
 !.env.example
 !**/.env.example
 
@@ -28,7 +30,12 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
+**/.vercel/
 
 # Local MongoDB data (if created locally)
 data/
 mongodb-data/
+
+.vercel
+.env*
