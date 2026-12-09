@@ -76,7 +76,15 @@ app.get('/', (req, res) => {
   });
 });
 
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  if (mongoose.connection.readyState !== 1 && (process.env.MONGODB_URI || !process.env.VERCEL)) {
+    try {
+      await connectDatabase(env.mongodbUri);
+    } catch {
+      // Health endpoint reports connected: false without failing
+    }
+  }
+
   res.status(200).json({
     success: true,
     service: 'briefready-backend',
